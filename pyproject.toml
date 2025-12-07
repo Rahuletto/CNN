@@ -15,7 +15,7 @@ dependencies = [
     "executing==2.2.0",
     "filelock==4.3.0",
     "fonttools==4.58.4",
-    "fsspec==2025.5.1",
+    "fsspec==2026.6.0",
     "gradio>=6.33.0",
     "ipykernel==6.29.5",
     "ipython==9.4.0",
