@@ -6,6 +6,9 @@ resolution-markers = [
     "python_full_version < '3.13'",
 ]
 
+[manifest]
+constraints = [{ name = "starlette", specifier = ">=1.3.1" }]
+
 [[package]]
 name = "annotated-doc"
 version = "0.0.7"
