@@ -1,16 +1,13 @@
+import gradio as gr
 import torch
 import torch.nn.functional as F
-import gradio as gr
 from PIL import Image
 from torchvision import transforms
+
 from cnn import CNN
 
 device = torch.device(
-    "cuda"
-    if torch.cuda.is_available()
-    else "mps"
-    if torch.backends.mps.is_available()
-    else "cpu"
+    "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 )
 
 classes = [
@@ -27,9 +24,7 @@ classes = [
 ]
 
 model = CNN()
-model.load_state_dict(
-    torch.load("cnn/model.pt", map_location=device, weights_only=False)
-)
+model.load_state_dict(torch.load("cnn/model.pt", map_location=device, weights_only=False))
 model.to(device)
 model.eval()
 
@@ -62,7 +57,10 @@ demo = gr.Interface(
     inputs=gr.Image(type="numpy"),
     outputs=gr.Label(num_top_classes=10),
     title="CNN Classifier",
-    description="Upload an image to classify it into one of 10 CIFAR-10 categories: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck",
+    description=(
+        "Upload an image to classify it into one of 10 CIFAR-10 categories: "
+        "airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck"
+    ),
     examples=[
         ["examples/1.png"],
         ["examples/2.png"],
