@@ -76,6 +76,17 @@ The CNN model consists of
    pip install -r requirements.txt
    ```
 
+### Linting and type checking
+
+The dev toolchain uses [Ruff](https://docs.astral.sh/ruff/) for linting and formatting, and
+[ty](https://docs.astral.sh/ty/) for type checking. Install the dev group with `uv sync`, then run:
+
+| Task | Command | Makefile target |
+| --- | --- | --- |
+| Lint | `ruff check .` | `make lint` |
+| Format | `ruff format .` | `make format` |
+| Type check | `ty check` | `make typecheck` |
+
 ### Running the model
 
 1. Run the main file

@@ -1,12 +1,14 @@
-from fastapi import FastAPI, File, UploadFile, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from PIL import Image
+import io
+
 import torch
 import torch.nn.functional as F
-from torchvision import transforms
-from cnn import CNN
-import io
 import uvicorn
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from PIL import Image
+from torchvision import transforms
+
+from cnn import CNN
 
 app = FastAPI(title="CNN Classifier API")
 
@@ -19,11 +21,7 @@ app.add_middleware(
 )
 
 device = torch.device(
-    "cuda"
-    if torch.cuda.is_available()
-    else "mps"
-    if torch.backends.mps.is_available()
-    else "cpu"
+    "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 )
 
 classes = [
@@ -40,9 +38,7 @@ classes = [
 ]
 
 model = CNN()
-model.load_state_dict(
-    torch.load("cnn/model.pt", map_location=device, weights_only=False)
-)
+model.load_state_dict(torch.load("cnn/model.pt", map_location=device, weights_only=False))
 model.to(device)
 model.eval()
 
@@ -57,7 +53,7 @@ transform = transforms.Compose(
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
-    if not file.content_type.startswith("image/"):
+    if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="File must be an image")
 
     try:
@@ -72,7 +68,7 @@ async def predict(file: UploadFile = File(...)):
 
         predictions = {classes[i]: float(probabilities[i]) for i in range(len(classes))}
 
-        top_class = max(predictions, key=predictions.get)
+        top_class = max(predictions, key=lambda name: predictions[name])
 
         return {
             "predictions": predictions,
@@ -81,7 +77,7 @@ async def predict(file: UploadFile = File(...)):
         }
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
 
 
 @app.get("/health")

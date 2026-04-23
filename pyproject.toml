@@ -62,7 +62,24 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipykernel>=6.29.5",
+    "ruff>=0.17.6",
+    "ty>=1.2.0",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+# Project root plus the first-party package directory, for local imports.
+root = [".", "cnn"]
+
+[tool.ty.src]
+# Package directory plus the two top-level entry points.
+include = ["cnn", "main.py", "backend.py"]
 
 [tool.uv]
 constraint-dependencies = [
