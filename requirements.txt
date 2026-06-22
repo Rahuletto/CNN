@@ -52,4 +52,4 @@ wcwidth==0.2.13
 gradio>=6.33.0
 fastapi==0.118.3
 uvicorn[standard]==0.32.1
-python-multipart==0.0.17
+python-multipart==0.0.31
