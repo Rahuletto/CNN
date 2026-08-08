@@ -63,3 +63,8 @@ dependencies = [
 dev = [
     "ipykernel>=6.29.5",
 ]
+
+[tool.uv]
+constraint-dependencies = [
+    "orjson>=3.11.6",
+]
