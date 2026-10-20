@@ -16,7 +16,7 @@ dependencies = [
     "filelock==3.18.0",
     "fonttools==4.58.4",
     "fsspec==2025.5.1",
-    "gradio>=5.35.0",
+    "gradio>=6.33.0",
     "ipykernel==6.29.5",
     "ipython==9.4.0",
     "ipython-pygments-lexers==1.1.1",
