@@ -16,6 +16,7 @@ resolution-markers = [
 [manifest]
 constraints = [
     { name = "anyio", specifier = ">=4.14.2" },
+    { name = "idna", specifier = ">=3.15" },
     { name = "orjson", specifier = ">=3.11.6" },
     { name = "python-multipart", specifier = ">=0.0.31" },
 ]
