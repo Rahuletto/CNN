@@ -69,4 +69,5 @@ constraint-dependencies = [
     "orjson>=3.11.6",
     "anyio>=4.14.2",
     "python-multipart>=0.0.31",
+    "idna>=3.15",
 ]
