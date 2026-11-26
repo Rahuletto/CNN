@@ -14,7 +14,7 @@ dependencies = [
     "decorator==5.2.1",
     "executing==2.2.0",
     "filelock==4.3.0",
-    "fonttools==4.58.4",
+    "fonttools==4.60.2",
     "fsspec==2026.6.0",
     "gradio>=6.33.0",
     "ipykernel==6.29.5",
